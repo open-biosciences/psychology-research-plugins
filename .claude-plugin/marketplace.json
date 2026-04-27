@@ -1,0 +1,16 @@
+{
+  "name": "psychology-research-plugins",
+  "owner": {
+    "name": "open-biosciences"
+  },
+  "metadata": {
+    "description": "Standalone marketplace for the psychology-research plugin (downstream mirror of open-biosciences-plugins)."
+  },
+  "plugins": [
+    {
+      "name": "psychology-research",
+      "source": "./psychology-research",
+      "description": "Run evidence-grounded psychology research and therapist/provider fit assessment with source hierarchy, claim provenance, clinical-safety guardrails, and evidence-graded reporting."
+    }
+  ]
+}

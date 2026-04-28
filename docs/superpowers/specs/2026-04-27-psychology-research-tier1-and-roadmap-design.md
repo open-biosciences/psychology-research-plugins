@@ -55,7 +55,7 @@ When adopting any new bio-research convention going forward (e.g., when wrapping
 
 ### Escalation: split into separate marketplace
 
-If mismatches accumulate to the point where psychology-research is paying material adoption cost on bio-research conventions that don't fit, the escalation is to split `psychology-research-plugins` into a separate marketplace, not a downstream mirror — with its own conventions evolving independently from `open-biosciences-plugins`. The trigger condition is judgment-based, not threshold-based; this section exists to name the option in writing so it is not invisible when it should be considered.
+If mismatches accumulate to the point where psychology-research is paying material adoption cost on bio-research conventions that don't fit, the escalation is to split `psychology-research-plugins` into a separate marketplace, not a downstream mirror — with its own conventions evolving independently from `open-biosciences-plugins`. The trigger condition is judgment-based, not threshold-based; this section exists to name the option in writing so it is not invisible when it should be considered. Illustrative (non-binding) signal: three or more inherited conventions requiring substantial paradigm review or rework within a six-month window suggests structural mismatch worth raising the split question against.
 
 ## 4. Roadmap
 
@@ -131,6 +131,8 @@ The exact wording that ships in `psychology-evidence-builder/SKILL.md` and `psyc
 
 `pubmed` in skill frontmatter literally means the `pubmed` server entry in `.mcp.json`. **No indirection layer.** Cost named explicitly: one-edit-per-skill on any future literature-source swap. Deliberately accepted on the principle that abstractions earn their existence from the second concrete case forcing the right factoring, not from anticipation. Reconsider when the second `literature` binding lands — likely Cochrane or a structured citation-graph addition.
 
+Binding values may be either MCP server names (resolving directly to that server's tools) or `~~category` placeholders (resolving to UNRESOLVED handling at the CLASSIFY step); placeholders document an unbound category awaiting Tier-N wiring and ride through the same priority-order resolution as named servers. A skill body's Resolution section treats both forms identically — fall through on no usable result, label-cap accordingly.
+
 ### Demotion policy lives in CLASSIFY, not in `bindings:`
 
 The "`~~web`-only claims tier-cap at SELF_REPORTED/SUPPORTED regardless of URL authority" rule is an **evidence-labeling rule**, not a tool-selection rule. It belongs in `psychology-evidence-builder`'s CLASSIFY step and in the citation-validator's tier scoring. Mixing it into `bindings:` would encode label policy in eight skill files instead of one auditable place.
@@ -172,7 +174,7 @@ Empty container. The category ordering for future entries (literature → certif
 }
 ```
 
-The Semantic Scholar URL is a placeholder pending verification of the actual MCP endpoint to bind; if no public Semantic Scholar MCP exists at Tier-2-ship-time, the Tier-2 work includes deciding between (a) wrapping the public Semantic Scholar API in a small psych-mcp-edge-style FastMCP server or (b) deferring Semantic Scholar by one increment and shipping PubMed alone with the paradigm-tag Resolution text already in place. Decision point is Tier-2 entry, not Tier-1a.
+The Semantic Scholar URL is a placeholder pending verification of the actual MCP endpoint to bind; if no public Semantic Scholar MCP exists at Tier-2-ship-time, the Tier-2 work includes deciding between (a) wrapping the public Semantic Scholar API in a small psych-mcp-edge-style FastMCP server or (b) deferring Semantic Scholar by one increment and shipping PubMed alone with the paradigm-tag Resolution text *and* the paradigm-fit validator at WARN per §10, both already in place. Option (b) is not a backslide to the rejected PubMed-first design — the paradigm safety scaffolding ships independently of the MCP wiring. Decision point is Tier-2 entry, not Tier-1a.
 
 Match bio-research's `.mcp.json` byte structure exactly. If bio-research's actual file uses auth headers or env-var indirection, mirror that pattern at Tier-2 wiring time.
 
